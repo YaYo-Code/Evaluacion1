@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Estructura base HTML5 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso Básico de Python — Aprende desde cero</title>
+
+  <!-- CSS externo -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Fuentes externas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Ejemplos de CSS interno e inline comentados -->
+</head>
+
+<body>
+  <!-- Header semántico -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <!-- Alt descriptivo en imagen -->
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg"
+          alt="Logo oficial del lenguaje de programación Python"
+          width="40"
+          height="40"
+        />
+        <span id="site-title">Python<span style="color:#fff">Básico</span></span>
+      </div>
+      <p class="tagline">Tu primer paso en el mundo del código 🐍</p>
+      <!-- Nav semántico -->
+      <nav aria-label="Menú principal">
+        <ul>
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#temario">Temario</a></li>
+          <li><a href="#ejemplo-codigo">Código</a></li>
+          <li><a href="#inscripcion">Inscríbete</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main semántico -->
+  <main>
+    <!-- Sección hero -->
+    <section id="hero" aria-labelledby="titulo-principal">
+      <h1 id="titulo-principal">Aprende Python<br />desde cero</h1>
+      <p class="hero-desc">
+        Un curso práctico y accesible diseñado para principiantes absolutos.
+        Sin experiencia previa necesaria. Solo ganas de aprender.
+      </p>
+      <a href="#temario" class="cta-btn">Ver el temario</a>
+    </section>
+
+    <!-- Sección temario -->
+    <section id="temario" aria-labelledby="titulo-temario">
+      <header class="section-header">
+        <h2 id="titulo-temario">¿Qué aprenderás?</h2>
+      </header>
+      <div class="cards-grid">
+        <!-- Articles para módulos -->
+        <article class="card" aria-label="Módulo 1: Fundamentos">
+          <span class="card-badge">Módulo 01</span>
+          <h3>Fundamentos de Python</h3>
+          <p>Empieza por lo esencial antes de escribir tu primer programa.</p>
+          <ul>
+            <li>Instalación y entorno</li>
+            <li>Variables y tipos de datos</li>
+            <li>Operadores aritméticos</li>
+            <li>Entrada y salida de datos</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-label="Módulo 2: Control de flujo">
+          <span class="card-badge">Módulo 02</span>
+          <h3>Control de Flujo</h3>
+          <p>Enseña a tu programa a tomar decisiones y repetir tareas.</p>
+          <ul>
+            <li>Condicionales if / elif / else</li>
+            <li>Bucles for y while</li>
+            <li>Break, continue, pass</li>
+            <li>Comprensión de listas</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-label="Módulo 3: Funciones">
+          <span class="card-badge">Módulo 03</span>
+          <h3>Funciones</h3>
+          <p>Aprende a organizar tu código en bloques reutilizables.</p>
+          <ul>
+            <li>Definición con def</li>
+            <li>Parámetros y retorno</li>
+            <li>Alcance de variables</li>
+            <li>Funciones lambda</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-label="Módulo 4: Estructuras de datos">
+          <span class="card-badge">Módulo 04</span>
+          <h3>Estructuras de Datos</h3>
+          <p>Maneja colecciones de información de forma eficiente.</p>
+          <ul>
+            <li>Listas y tuplas</li>
+            <li>Diccionarios y conjuntos</li>
+            <li>Métodos útiles</li>
+            <li>Iteración avanzada</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-label="Módulo 5: Archivos y excepciones">
+          <span class="card-badge">Módulo 05</span>
+          <h3>Archivos y Excepciones</h3>
+          <p>Interactúa con el sistema y maneja errores con elegancia.</p>
+          <ul>
+            <li>Lectura y escritura de archivos</li>
+            <li>Try / except / finally</li>
+            <li>Tipos de errores comunes</li>
+            <li>Creación de excepciones</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-label="Módulo 6: Proyecto final">
+          <span class="card-badge">Módulo 06</span>
+          <h3>Proyecto Final</h3>
+          <p>Aplica todo lo aprendido en un proyecto real desde cero.</p>
+          <ul>
+            <li>Gestión de tareas en consola</li>
+            <li>Lectura/escritura de datos</li>
+            <li>Menú interactivo</li>
+            <li>Presentación del proyecto</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección código -->
+    <section id="ejemplo-codigo" aria-labelledby="titulo-codigo">
+      <header class="section-header">
+        <h2 id="titulo-codigo">Tu primer programa</h2>
+      </header>
+      <figure class="code-block" role="region" aria-label="Ejemplo de código Python">
+        <pre><code><span class="cm"># ¡Hola, Python! Tu primer script</span>
+
+<span class="kw">def</span> <span class="fn">saludar</span>(nombre):
+    <span class="cm">"""Función que imprime un saludo personalizado."""</span>
+    mensaje = <span class="str">f"¡Hola, {nombre}! Bienvenid@ al curso 🐍"</span>
+    <span class="kw">return</span> mensaje
+
+<span class="cm"># Lista de estudiantes</span>
+estudiantes = [<span class="str">"Ana"</span>, <span class="str">"Luis"</span>, <span class="str">"María"</span>]
+
+<span class="kw">for</span> estudiante <span class="kw">in</span> estudiantes:
+    <span class="fn">print</span>(saludar(estudiante))
+
+<span class="cm"># Salida esperada:</span>
+<span class="cm"># ¡Hola, Ana! Bienvenid@ al curso 🐍</span>
+<span class="cm"># ¡Hola, Luis! Bienvenid@ al curso 🐍</span>
+<span class="cm"># ¡Hola, María! Bienvenid@ al curso 🐍</span></code></pre>
+      </figure>
+    </section>
+
+    <!-- Sección formulario -->
+    <section id="inscripcion" aria-labelledby="titulo-form">
+      <header class="section-header">
+        <h2 id="titulo-form">Inscríbete al curso</h2>
+      </header>
+      <form class="form-card">
+        <!-- Labels asociados -->
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ej. María González"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Ej. maria@correo.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="nivel">Nivel de experiencia</label>
+          <select id="nivel" name="nivel" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="cero">Sin experiencia previa</option>
+            <option value="algo">Conozco algo de programación</option>
+            <option value="otro">Sé otro lenguaje</option>
+          </select>
+        </div>
+
+        <button type="button" class="form-submit" onclick="alert('¡Inscripción recibida! Te contactaremos pronto. 🐍')">
+          Quiero inscribirme
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer semántico -->
+  <footer>
+    <p>
+      © 2025 <strong>PythonBásico</strong> — Curso diseñado con ♥ para principiantes.
+    </p>
+    <p style="margin-top:0.5rem; font-size:0.78rem;">
+      Python es un lenguaje de código abierto. Aprende más en
+      <a href="https://www.python.org" target="_blank" rel="noopener noreferrer">
+        python.org
+      </a>
+    </p>
+  </footer>
+</body>
+</html>

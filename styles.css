@@ -1,0 +1,469 @@
+/* ============================================================
+   HOJA DE ESTILOS EXTERNA — Curso Básico de Python
+   CSS externo como método principal
+   Selectores de tipo, clase, ID y combinadores
+   Mobile First + Media Queries + unidades relativas
+   ============================================================ */
+
+/* ---------- Variables globales ---------- */
+:root {
+  --python-blue: #306998;
+  --python-yellow: #FFD43B;
+  --python-dark: #1a1a2e;
+  --python-mid: #16213e;
+  --python-card: #0f3460;
+  --text-main: #e8eaf6;
+  --text-muted: #9fa8da;
+  --accent: #FFD43B;
+  --code-bg: #0d1117;
+  --border-radius: 0.75rem;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --font-display: 'Space Mono', monospace;
+  --font-body: 'Nunito', sans-serif;
+}
+
+/* ---------- Reset y base (selector de tipo) ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--python-dark);
+  color: var(--text-main);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--python-yellow);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- HEADER (selector de tipo) ---------- */
+header {
+  background: linear-gradient(135deg, var(--python-mid) 0%, var(--python-card) 100%);
+  border-bottom: 3px solid var(--python-yellow);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+/* Selector de clase */
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-area img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Selector de ID */
+#site-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--python-yellow);
+  letter-spacing: -0.03em;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ---------- NAV (combinador nav a) ---------- */
+nav {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/* Combinador: nav a */
+nav a {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  background: rgba(255, 212, 59, 0.1);
+  color: var(--python-yellow);
+  padding: 0.35rem 0.9rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 212, 59, 0.3);
+  transition: background 0.25s, color 0.25s;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--python-yellow);
+  color: var(--python-dark);
+  text-decoration: none;
+  opacity: 1;
+}
+
+/* ---------- MAIN ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ---------- HERO SECTION ---------- */
+#hero {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(48,105,152,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* h1 → h2 → h3 sin saltos */
+h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--python-yellow);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--python-yellow);
+  display: inline-block;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--python-yellow);
+  margin-bottom: 0.5rem;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--python-yellow);
+  color: var(--python-dark);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border-radius: 2rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 212, 59, 0.4);
+  opacity: 1;
+  text-decoration: none;
+}
+
+/* ---------- SECCIÓN TEMARIOS (articles) ---------- */
+#temario {
+  margin-top: 3rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+/* Selector de clase en article */
+article.card {
+  background: var(--python-card);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  border: 1px solid rgba(255,212,59,0.15);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+article.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,212,59,0.5);
+}
+
+.card-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  background: rgba(255,212,59,0.15);
+  color: var(--python-yellow);
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(255,212,59,0.3);
+}
+
+article.card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Lista dentro de card */
+article.card ul {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+article.card ul li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+article.card ul li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--python-yellow);
+  font-weight: 700;
+}
+
+/* ---------- SECCIÓN CÓDIGO ---------- */
+#ejemplo-codigo {
+  margin-top: 3rem;
+}
+
+.code-block {
+  background: var(--code-bg);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid rgba(48,105,152,0.5);
+  margin-top: 1rem;
+}
+
+/* Selector de tipo: pre y code */
+pre {
+  margin: 0;
+}
+
+code {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: #e8eaf6;
+}
+
+/* Coloreado sintaxis manual */
+.kw  { color: #c792ea; }
+.fn  { color: #82aaff; }
+.str { color: #c3e88d; }
+.cm  { color: #546e7a; font-style: italic; }
+.num { color: #f78c6c; }
+
+/* ---------- SECCIÓN FORMULARIO ---------- */
+#inscripcion {
+  margin-top: 3rem;
+}
+
+.form-card {
+  background: var(--python-card);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  border: 1px solid rgba(255,212,59,0.15);
+  max-width: 560px;
+  margin: 1.5rem auto 0;
+}
+
+/* Accesibilidad: label explícitos */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+input,
+select {
+  background: var(--code-bg);
+  border: 1px solid rgba(255,212,59,0.2);
+  border-radius: 0.5rem;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.65rem 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--python-yellow);
+}
+
+select option {
+  background: var(--python-dark);
+}
+
+.form-submit {
+  width: 100%;
+  background: var(--python-yellow);
+  color: var(--python-dark);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.form-submit:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ---------- FOOTER (selector de tipo) ---------- */
+footer {
+  background: var(--python-mid);
+  border-top: 2px solid rgba(255,212,59,0.2);
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+footer strong {
+  color: var(--python-yellow);
+}
+
+/* ============================================================
+   MEDIA QUERIES — Mobile First
+   ============================================================ */
+
+/* Tablet: 640px+ */
+@media (min-width: 640px) {
+  #site-title {
+    font-size: 1.7rem;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  nav {
+    margin-top: 0;
+    width: auto;
+  }
+
+  nav ul {
+    justify-content: flex-end;
+  }
+}
+
+/* Desktop: 1024px+ */
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 3.2rem;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  main {
+    padding: 3rem 2rem;
+  }
+
+  #hero {
+    padding: 5rem 2rem 3rem;
+  }
+}
